@@ -5,9 +5,9 @@ class LeafNode(HTMLNode):
         super().__init__(tag, value, None, props)
 
     def to_html(self) -> str:
-        if self.value == None or self.value == "":
+        if self.value == None:
             raise ValueError("all leaf nodes must have a value")
-        if self.tag == None or self.tag == "":
+        if self.tag == None:
             return self.value
         return f'<{self.tag}{self.props_to_html()}>{self.value}</{self.tag}>'
 
